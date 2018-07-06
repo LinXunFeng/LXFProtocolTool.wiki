@@ -1,10 +1,8 @@
-## LXFNibloadable的使用说明
-
 当导入当前库时，`UIView` 和 `UIViewController` 则已经遵守了协议`LXFNibloadable`
 
 仅需要`xib`的名字与当前类相同即可正常使用
 
-### 通过静态方法`loadFromNib()`创建`View`或者`Controller`
+## 通过静态方法`loadFromNib()`创建`View`或者`Controller`
 
 ```swift
 let view = LXFXibTestView.loadFromNib()
@@ -12,7 +10,7 @@ let view = LXFXibTestView.loadFromNib()
 let controller = LXFXibTestViewController.loadFromNib()
 ```
 
-### UITableView
+## UITableView
 
 ```swift
 // 注册 cell
