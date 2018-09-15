@@ -1,4 +1,12 @@
-## EmptyDataSetable
+## 文章
+
+[iOS 面向协议方式封装空白页功能](https://juejin.im/post/5ac8a2f4f265da23870f1578)
+
+[![linxunfeng](https://github.com/favicon.ico)](http://linxunfeng.top/2018/04/07/iOS-%E9%9D%A2%E5%90%91%E5%8D%8F%E8%AE%AE%E6%96%B9%E5%BC%8F%E5%B0%81%E8%A3%85%E7%A9%BA%E7%99%BD%E9%A1%B5%E5%8A%9F%E8%83%BD/) 
+[![juejin](https://juejin.im/favicon.ico)](https://juejin.im/post/5ac8a2f4f265da23870f1578) 
+[![jianshu](https://www.jianshu.com/favicon.ico)](https://www.jianshu.com/p/a0f69d282669)
+
+## 使用
 
 1、UIViewControllor或UIView遵守协议 EmptyDataSetable
 
