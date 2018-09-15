@@ -41,6 +41,8 @@ func switchFullScreen(
 
 > `switchFullScreen`方法不推荐直接使用，不过当遵守协议者为`UIViewController`时，可以通过使用默认参数来切换屏幕方向`lxf.switchFullScreen()`
 
+![lxf_FullScreenable_1](https://github.com/LinXunFeng/LXFProtocolTool/raw/master/Screenshots/lxf_FullScreenable_1.gif)
+
 以下分两种情况说明
 
 ### UIViewController
@@ -121,3 +123,5 @@ cyanView.lxf.exitFullScreen()
 ```
 
 > 这里是对遵守了`FullScreenable`协议的视图进入全屏切换，由于代码内部已经经过自动视图填写，所以直接调用相应的方法即可，当然也可以自己指定`specifiedView`和`superView`
+
+![lxf_FullScreenable_2](https://github.com/LinXunFeng/LXFProtocolTool/raw/master/Screenshots/lxf_FullScreenable_2.gif)
