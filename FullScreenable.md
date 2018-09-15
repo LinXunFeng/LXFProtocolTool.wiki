@@ -37,7 +37,7 @@ func switchFullScreen(
 |config | `FullScreenableConfig?` | 配置|
 |completed | `((_ isFullScreen: Bool)->Void)?` | 进入/退出 全屏后的回调|
 
-> 当`switchFullScreen`的调用者为`UIView`时，如果`specifiedView`为`nil`会自动填写，`superView`也一样
+> 当`switchFullScreen`的调用者为`UIView`时，如果`specifiedView`为`nil`会自动填写，`superView`也是如此
 
 > `switchFullScreen`方法不推荐直接使用，不过当遵守协议者为`UIViewController`时，可以通过使用默认参数来切换屏幕方向`lxf.switchFullScreen()`
 
