@@ -108,7 +108,6 @@ class LXFFullScreenView: UIButton, FullScreenable { }
 
 ```swift
 let cyanView = LXFFullScreenView()
-view.lxf.switchFullScreen(isEnter: !cyanView.lxf.isFullScreen)
 ```
 
 2、进入全屏
