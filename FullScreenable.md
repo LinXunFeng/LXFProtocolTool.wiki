@@ -35,7 +35,7 @@ func switchFullScreen(
 |specifiedView | `UIView?` | 指定即将全屏的视图 |
 |superView | `UIView?` | 作为退出全屏后specifiedView的父视图|
 |config | `FullScreenableConfig?` | 配置|
-|completed | `((_ isFullScreen: Bool)->Void)?` | 进入|退出 全屏后的回调|
+|completed | `((_ isFullScreen: Bool)->Void)?` | 进入/退出 全屏后的回调|
 
 > 当`switchFullScreen`的调用者为`UIView`时，如果`specifiedView`为`nil`会自动填写，`superView`也一样
 
