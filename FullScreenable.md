@@ -124,3 +124,26 @@ cyanView.lxf.exitFullScreen()
 > 这里是对遵守了`FullScreenable`协议的视图进入全屏切换，由于代码内部已经经过自动视图填写，所以直接调用相应的方法即可，当然也可以自己指定`specifiedView`和`superView`
 
 ![lxf_FullScreenable_2](https://github.com/LinXunFeng/LXFProtocolTool/raw/master/Screenshots/lxf_FullScreenable_2.gif)
+
+## 三、FullScreenableConfig说明
+> 上述的方法都有一个`config`参数，默认为nil，即为默认配置
+
+相关属性说明
+|Name | Type | Desc | Default |
+| - | - | - | - |
+|animateDuration | `Double` | 进入/退出 全屏时的旋转动画时间 | 0.25 |
+|enterFullScreenOrientation | `UIInterfaceOrientation` | 进入全屏时的初始方向 | landscapeRight |
+
+这里我们把动画时间设置为`1s`，初始方向为`左`后来看看效果
+```swift
+FullScreenableConfig(
+    animateDuration: 1,
+    enterFullScreenOrientation : .landscapeLeft
+)
+```
+```swift
+cyanView.lxf.enterFullScreen(config: diyConfig)
+cyanView.lxf.exitFullScreen(config: diyConfig)
+```
+
+![lxf_FullScreenable_3](https://github.com/LinXunFeng/LXFProtocolTool/raw/master/Screenshots/lxf_FullScreenable_3.gif)
