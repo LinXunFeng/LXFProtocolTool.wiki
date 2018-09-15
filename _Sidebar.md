@@ -1,0 +1,1 @@
+[一、配置](https://github.com/LinXunFeng/LXFProtocolTool/wiki/FullScreenable#%E4%B8%80%E9%85%8D%E7%BD%AE)
