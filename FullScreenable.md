@@ -5,10 +5,7 @@
 
 ```swift
 func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
-    if UIApplication.shared.lxf.allowRotation { // 可旋转屏幕时所支持的方向
-        return UIInterfaceOrientationMask.landscape
-    }
-    return .portrait
+    return UIApplication.shared.lxf.currentVcOrientationMask
 }
 ```
 
@@ -80,6 +77,18 @@ lxf.enterFullScreen(specifiedView: cyanView)
 ```swift
 lxf.exitFullScreen(superView: self.view)
 ```
+
+#### 🔥自动进入|退出全屏
+
+```swift
+func autoFullScreen(
+    specifiedView: UIView,
+    superView: UIView,
+    config: FullScreenableConfig? = nil
+) 
+```
+- 控制器可以调用该方法来注册自动进入或退出全屏，各控制器之间互不影响。
+- `view`手动进入全屏会屏蔽当前控制器的自动全屏功能，退出方可恢复
 
 ### UIView
 
