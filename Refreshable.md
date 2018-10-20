@@ -10,22 +10,35 @@ class LXFRefreshableController: UIViewController, View, Refreshable {}
 ```swift
 // 自定义配置
 /* 
-initRefresh<T: RefreshControllable>(
+rx.refresh<T: RefreshControllable>(
 	_ vm: T, 
 	_ scrollView: UIScrollView, 
 	headerConfig: RefreshableHeaderConfig? = nil, 
-	footerConfig: RefreshableFooterConfig? = nil, 
-	headerAction: (() -> Void)? = nil, footerAction: (() -> Void)? = nil
-)
+	footerConfig: RefreshableFooterConfig? = nil
+) -> Observable<RefreshType>
 */
 
 // 注：vm 需要传入一个遵守了 RefreshControllable 协议的对象
 
-lxf.initRefresh(reactor, tableView, headerConfig: RefreshConfig.normalHeader, headerAction: { 
-    reactor.action.onNext(.fetchList(true))
-}) {
-    reactor.action.onNext(.fetchList(false))
-}.disposed(by: disposeBag)
+self.rx.refresh(reactor, tableView)
+    .map { .fetchList($0 == .header) }
+    .bind(to: reactor.action)
+    .disposed(by: disposeBag)
+```
+
+这里也可以单独设置上下拉
+```swift
+// 自定义配置
+self.rx.headerRefresh(reactor, tableView, headerConfig: RefreshConfig.normalHeader)
+    .map { .fetchList(true) }
+    .bind(to: reactor.action)
+    .disposed(by: disposeBag)
+
+// 默认配置
+self.rx.footerRefresh(reactor, tableView)
+    .map { .fetchList(false) }
+    .bind(to: reactor.action)
+    .disposed(by: disposeBag)
 ```
 
 3、viewModel 遵守协议 
