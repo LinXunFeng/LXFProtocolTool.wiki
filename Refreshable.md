@@ -55,3 +55,11 @@ self.lxf.refreshStatus.value = .resetNoMoreData
 ```
 
 ![lxf_Refreshable](https://github.com/LinXunFeng/LXFProtocolTool/raw/master/Screenshots/lxf_Refreshable.gif)
+
+
+如果一个界面有多个 `UIScrollView` ，且需要分别控件刷新状态，那么可以使用 `refreshStatusRespective` 属性
+```swift
+// 参数一：状态
+// 参数二：`UIScrollView` 的 `tag`
+lxf.refreshStatusRespective.value = (.noMoreData, viewTag)
+```
