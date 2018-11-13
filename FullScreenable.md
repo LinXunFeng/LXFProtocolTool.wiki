@@ -78,7 +78,7 @@ lxf.enterFullScreen(specifiedView: cyanView)
 lxf.exitFullScreen(superView: self.view)
 ```
 
-#### 🔥自动进入|退出全屏
+#### 🔥自动进入 | 退出全屏
 
 ```swift
 func autoFullScreen(
