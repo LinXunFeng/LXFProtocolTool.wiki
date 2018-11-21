@@ -36,3 +36,31 @@ config.tipImage = UIImage(named: "tipImg\(randomInt)")
 self.lxf.updateEmptyDataSet(tableView, config: config)
 ```
 ![lxf_EmptyDataSet_update](https://github.com/LinXunFeng/LXFProtocolTool/raw/master/Screenshots/lxf_EmptyDataSet.gif)
+
+4、 监听
+
+```swift
+// normal
+self.lxf.tapEmptyView(tableView) { view in
+    print("点击了空白视图")
+}
+
+// rx
+self.rx.tapEmptyView(tableView)
+    .subscribe(onNext: { _ in
+        print("点击了空白视图")
+    }).disposed(by: disposeBag)
+```
+
+可监听事件：
+```
+// MARK: 点击回调
+tapEmptyView
+tapEmptyButton
+
+// MARK: 生命周期回调
+emptyViewWillAppear
+emptyViewDidAppear
+emptyViewWillDisappear
+emptyViewDidDisappear
+```
