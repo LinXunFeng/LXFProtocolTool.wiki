@@ -50,8 +50,8 @@ final class LXFRefreshableReactor: Reactor, RefreshControllable {}
 遵守协议  `RefreshControllable` 后便拥有 `refreshStatus` 属性，可以用来控制刷新控件的状态
 
 ```swift
-self.lxf.refreshStatus.value = .noMoreData
-self.lxf.refreshStatus.value = .resetNoMoreData
+self.lxf.refreshStatus.accept(.noMoreData)
+self.lxf.refreshStatus.accept(.resetNoMoreData)
 ```
 
 ![lxf_Refreshable](https://github.com/LinXunFeng/LXFProtocolTool/raw/master/Screenshots/lxf_Refreshable.gif)
@@ -61,5 +61,5 @@ self.lxf.refreshStatus.value = .resetNoMoreData
 ```swift
 // 参数一：状态
 // 参数二：UIScrollView 的 tag
-lxf.refreshStatusRespective.value = (.noMoreData, viewTag)
+lxf.refreshStatusRespective.accept((.noMoreData, viewTag))
 ```
