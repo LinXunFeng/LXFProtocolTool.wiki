@@ -87,8 +87,32 @@ func autoFullScreen(
     config: FullScreenableConfig? = nil
 ) 
 ```
-- 控制器可以调用该方法来注册自动进入或退出全屏，各控制器之间互不影响。
+- 控制器可以调用该方法来注册自动进入或退出全屏
 - `view`手动进入全屏会屏蔽当前控制器的自动全屏功能，退出方可恢复
+
+**注: 在当前控制器下添加了子控制器时，旋转控制权就会变得很混乱，这时候需要声明谁拥有全屏旋转控制权**
+
+步骤:
+
+1、在当前控制器的viewWillAppear指定哪个控制器(简称: vcA)拥有控制权
+```swift
+override func viewWillAppear(_ animated: Bool) {
+    super.viewWillAppear(animated)
+    // 指定当前控制器拥有控制权
+    lxf.becomeFullScreenMaster()
+}
+```
+
+2、且在viewWillDisappear中注销vcA的控制权
+```swift
+override func viewWillDisappear(_ animated: Bool) {
+    super.viewWillDisappear(animated)
+    // 注销当前控制器的控制权
+    lxf.resignFullScreenMaster()
+}
+```
+
+详细用法见: [LXFFullScreenableMultiVcController.swift](https://github.com/LinXunFeng/LXFProtocolTool/blob/master/Example/LXFProtocolTool/Demo/LXFFullScreenable/LXFFullScreenableMultiVcController.swift)
 
 ### UIView
 
