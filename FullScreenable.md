@@ -46,7 +46,7 @@ func switchFullScreen(
 
 ```swift
 func enterFullScreen(
-    specifiedView: UIView,
+    specifiedView: UIView? = nil,
     config: FullScreenableConfig? = nil,
     completed: FullScreenableCompleteType? = nil
 )
@@ -54,7 +54,7 @@ func enterFullScreen(
 
 ```swift
 func exitFullScreen(
-    superView: UIView,
+    superView: UIView? = nil,
     config: FullScreenableConfig? = nil,
     completed: FullScreenableCompleteType? = nil
 )
@@ -82,8 +82,8 @@ lxf.exitFullScreen(superView: self.view)
 
 ```swift
 func autoFullScreen(
-    specifiedView: UIView,
-    superView: UIView,
+    specifiedView: UIView? = nil,
+    superView: UIView? = nil,
     config: FullScreenableConfig? = nil
 ) 
 ```
